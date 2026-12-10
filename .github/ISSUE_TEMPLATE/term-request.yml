@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before proposing, search the taxonomy (https://mlolita26.github.io/cgiar-climate-taxonomy/browse.html): if the concept exists under another word, propose a **synonym** instead. How proposals are decided: [GOVERNANCE.md](https://github.com/Mlolita26/cgiar-climate-taxonomy/blob/main/GOVERNANCE.md).
+        Before proposing, search the taxonomy (https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/browse.html): if the concept exists under another word, propose a **synonym** instead. How proposals are decided: [GOVERNANCE.md](https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy/blob/main/GOVERNANCE.md).
   - type: input
     id: term
     attributes:

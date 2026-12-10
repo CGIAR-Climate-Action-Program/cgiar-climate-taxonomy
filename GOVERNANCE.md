@@ -32,7 +32,7 @@ The custodian applies the term intake protocol used to build versions 5 and 6. I
 
 Every decision is logged in `governance/decisions.csv`: date, proposal, decision, reason, redirect,
 and whether the vocabulary changed. Refused proposals stay visible so the same discussion does not
-happen twice. A worked example: [issue #1](https://github.com/Mlolita26/cgiar-climate-taxonomy/issues/1),
+happen twice. A worked example: the first proposal,
 *Climate-resilient agriculture*, refused on 2026-09-23 because it is a compound of two existing
 concepts (see `notes/governance-rehearsal.md` for the steps).
 

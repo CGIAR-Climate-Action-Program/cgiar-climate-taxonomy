@@ -10,8 +10,8 @@ Taxonomy, a SKOS vocabulary of concepts for describing climate adaptation and mi
 agricultural research results. Each concept is identified by
 `https://w3id.org/cgiar/climate-taxonomy/<ID>`, for example `.../CRK_102`.
 
-- Home page: https://mlolita26.github.io/cgiar-climate-taxonomy/
-- Repository: https://github.com/Mlolita26/cgiar-climate-taxonomy
+- Home page: https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/
+- Repository: https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy
 
 ## Maintainers
 

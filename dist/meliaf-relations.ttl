@@ -3,23 +3,20 @@
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix ct:      <https://mlolita26.github.io/cgiar-climate-taxonomy/terms/> .
-@prefix meliaf:  <https://mlolita26.github.io/cgiar-climate-taxonomy/relations/> .
-<https://mlolita26.github.io/cgiar-climate-taxonomy/relations/> a owl:Ontology ;
+@prefix ct:      <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/> .
+@prefix meliaf:  <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/relations/> .
+<https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/relations/> a owl:Ontology ;
     dcterms:title "MELIAF relation and rule properties for the climate taxonomy"@en ;
-    owl:versionInfo "6.0.0-draft" ;
+    owl:versionInfo "6.1.0-draft" ;
     rdfs:comment "Small extension of SKOS: the typed relations between concepts that the adaptation and mitigation decision rules use, and the per-concept rule attributes. Everything else in the vocabulary is plain SKOS."@en .
 meliaf:addresses a owl:ObjectProperty ; rdfs:label "addresses"@en ; rdfs:comment "An intervention or trait acts to reduce the harm of a climate hazard (the object)."@en .
 meliaf:appliesTo a owl:ObjectProperty ; rdfs:label "appliesTo"@en ; rdfs:comment "An intervention applies to a system; a cross-cutting concept applies to an intervention, outcome or impact."@en .
 meliaf:produces a owl:ObjectProperty ; rdfs:label "produces"@en ; rdfs:comment "An intervention produces an output or outcome."@en .
 meliaf:measuredBy a owl:ObjectProperty ; rdfs:label "measuredBy"@en ; rdfs:comment "An outcome is measured by an index or measure."@en .
-meliaf:reduces a owl:ObjectProperty ; rdfs:label "reduces"@en ; rdfs:comment "Lowers a climate-risk dimension (exposure, vulnerability, sensitivity)."@en .
-meliaf:builds a owl:ObjectProperty ; rdfs:label "builds"@en ; rdfs:comment "Strengthens a capacity, capability or asset."@en .
 meliaf:partOf a owl:ObjectProperty ; rdfs:label "partOf"@en ; rdfs:comment "Partitive relation: the subject is part of the object."@en .
 meliaf:composedOf a owl:ObjectProperty ; rdfs:label "composedOf"@en ; rdfs:comment "Partitive relation: the subject is composed of the object."@en .
 meliaf:reducesEmissions a owl:ObjectProperty ; rdfs:label "reducesEmissions"@en ; rdfs:comment "Mitigation: the subject reduces greenhouse-gas emissions of the object."@en .
 meliaf:sequesters a owl:ObjectProperty ; rdfs:label "sequesters"@en ; rdfs:comment "Mitigation: the subject sequesters carbon in the object."@en .
-meliaf:emits a owl:ObjectProperty ; rdfs:label "emits"@en ; rdfs:comment "Mitigation: the subject (a system) emits the object (a greenhouse gas). Identifies a source; does not by itself make a term count as mitigation."@en .
 meliaf:climateArea a owl:DatatypeProperty ; rdfs:label "climate area"@en ; rdfs:comment "Which climate rule the concept belongs to: Adaptation, Mitigation, or Adaptation + Mitigation."@en .
 meliaf:taggingRole a owl:DatatypeProperty ; rdfs:label "tagging role"@en ; rdfs:comment "Stand-alone: the concept counts on its own. Context-dependent: it counts only in the context given by its context rule (see the concept scope note). Replaces the version 5 adaptation and mitigation tags (specific / conditional)."@en .
 meliaf:contextRule a owl:DatatypeProperty ; rdfs:label "context rule"@en ; rdfs:comment "For a context-dependent concept: the context in which it counts."@en .

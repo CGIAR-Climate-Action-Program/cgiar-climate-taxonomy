@@ -26,7 +26,7 @@ been submitted yet (status on 2026-11-20).
 3. Open a pull request, for example with this text:
 
    > Add `w3id.org/cgiar/climate-taxonomy` for the CGIAR Climate Adaptation and Mitigation
-   > Taxonomy, a SKOS vocabulary (https://github.com/Mlolita26/cgiar-climate-taxonomy). Term
+   > Taxonomy, a SKOS vocabulary (https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy). Term
    > identifiers such as `/cgiar/climate-taxonomy/CRK_102` redirect to term pages on GitHub Pages;
    > requests for Turtle or JSON-LD redirect to the vocabulary files. `cgiar/README.md` lists the
    > maintainers.

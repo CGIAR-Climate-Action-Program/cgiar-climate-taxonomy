@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Method · CGIAR Climate Taxonomy</title>
-<meta name="description" content="CGIAR Climate Adaptation and Mitigation Taxonomy, version 6.0.0-draft: 768 concepts with definitions, sources, synonyms and relations, published as a SKOS vocabulary.">
+<meta name="description" content="CGIAR Climate Adaptation and Mitigation Taxonomy, version 6.1.0-draft: 266 concepts with definitions, sources, synonyms and relations, published as a SKOS vocabulary.">
 <link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
 <body data-root="" data-page="about">
 <div class="banner">Draft for review. Term identifiers are stable; their web addresses are provisional. Licence proposed: CC BY 4.0.</div>
@@ -11,10 +11,10 @@
 <form class="search hsearch" action="browse.html" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input name="q" type="search" placeholder="Search a term" aria-label="Search a term or synonym" autocomplete="off"><div class="sugg" hidden></div></form>
 </div></header>
 <section class="band"><div class="wrap"><h1>Method</h1></div></section>
-<main class="wrap"><p class="def">How the climate taxonomy became a FAIR vocabulary, in plain words. The whole method is one R script, <code>build_fair.R</code>, in the <a href="https://github.com/Mlolita26/cgiar-climate-taxonomy">repository</a>. Running it again rebuilds everything on this site.</p>
+<main class="wrap"><p class="def">How the climate taxonomy became a FAIR vocabulary, in plain words. The whole method is one R script, <code>build_fair.R</code>, in the <a href="https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy">repository</a>. Running it again rebuilds everything on this site.</p>
 
 <h2>Starting point</h2>
-<p>The taxonomy already existed as a master spreadsheet, now in version 6: a master spreadsheet, checked and built into one JSON file with 768 concepts, their definitions and sources, synonyms, parent terms, typed relations, and the rules that say when a term counts as adaptation or mitigation. Each concept had a stable identifier such as <code>CRK_102</code>. What it did not have was a web address, a standard format, a licence, or a published way to change it.</p>
+<p>The taxonomy already existed as a master spreadsheet, now in version 6: a master spreadsheet, checked and built into one JSON file with 266 concepts, their definitions and sources, synonyms, parent terms, typed relations, and the rules that say when a term counts as adaptation or mitigation. Each concept had a stable identifier such as <code>CRK_102</code>. What it did not have was a web address, a standard format, a licence, or a published way to change it.</p>
 
 <h2>What we did</h2>
 <ol>
@@ -36,7 +36,7 @@
 <tr><td><code>dist/climate-taxonomy.jsonld</code></td><td>The same in JSON-LD</td></tr>
 <tr><td><code>dist/climate-taxonomy.csv</code></td><td>The same as a flat table</td></tr>
 <tr><td><code>dist/meliaf-relations.ttl</code></td><td>Definitions of the typed relations and rule attributes</td></tr>
-<tr><td><code>docs/index.html</code>, <code>docs/terms/*.html</code></td><td>This site: the home page, the browser, the pages for downloads, releases, contributing, about and this method, and 803 term pages</td></tr>
+<tr><td><code>docs/index.html</code>, <code>docs/terms/*.html</code></td><td>This site: the home page, the browser, the pages for downloads, releases, contributing, about and this method, and 301 term pages</td></tr>
 <tr><td><code>source/provenance_map.csv</code></td><td>Turns the free text about where a term came from into four classes</td></tr>
 <tr><td><code>source/relation_definitions.csv</code></td><td>One line explaining each typed relation</td></tr>
 <tr><td><code>source/fair_checklist.csv</code></td><td>The self-assessment shown on the About page</td></tr>
@@ -56,7 +56,7 @@
 </dl>
 
 <h2>A worked example of the request route</h2>
-<p>To show the route working, one term request was run end to end on 23 September 2026: <a href="https://github.com/Mlolita26/cgiar-climate-taxonomy/issues/1">issue #1, Climate-resilient agriculture</a>. It was proposed with the form, screened against the five questions in a public comment, and <b>refused</b>: the concept is already covered by <a href="terms/OTC_114.html">Climate resilience</a> (which has "climate-resilient" as a synonym) and <a href="terms/INT_269.html">Climate-smart agriculture</a>, and the label is a compound of the two rather than one concept. The requester was pointed to those two terms. The decision is logged in <code>governance/decisions.csv</code>. Because nothing in the vocabulary changed, no new version was made. An accepted request follows the same steps and then adds: edit the source, rebuild, check, release. Under fifteen minutes from proposal to logged decision.</p>
+<p>To show the route working, one term request was run end to end on 23 September 2026: <a href="https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy/issues/1">issue #1, Climate-resilient agriculture</a>. It was proposed with the form, screened against the five questions in a public comment, and <b>refused</b>: the concept is already covered by <a href="terms/OTC_114.html">Climate resilience</a> (which has "climate-resilient" as a synonym) and <a href="terms/INT_269.html">Climate-smart agriculture</a>, and the label is a compound of the two rather than one concept. The requester was pointed to those two terms. The decision is logged in <code>governance/decisions.csv</code>. Because nothing in the vocabulary changed, no new version was made. An accepted request follows the same steps and then adds: edit the source, rebuild, check, release. Under fifteen minutes from proposal to logged decision.</p>
 
 <h2>What is provisional</h2>
 <p>The web address (a permanent namespace comes next), the licence (CC BY 4.0, proposed), the DOI (a test one), and registration in a vocabulary repository. None of these change a term identifier.</p>
@@ -70,7 +70,7 @@
 <li><b>Add mappings to other vocabularies</b>: which of our terms equal or are close to terms in AGROVOC, and later in the MELIAF taxonomy. In SKOS these are exactMatch, closeMatch and broadMatch links. This is the one FAIR test still open that is not about registration.</li>
 <li><b>Serve machine formats at the term address itself.</b> Today a term address returns a web page with the data embedded. Better practice is that the same address returns Turtle or JSON-LD when a program asks for it. The w3id redirect rules can do this.</li>
 <li><b>Record the vocabulary in CGIAR systems</b>: a CGSpace record pointing to the DOI, and CLARISA so that PRMS and other tools can reference it.</li>
-<li><b>Complete examples of use.</b> 157 of 768 terms have a real CGIAR example sentence. The tagging results can supply the rest.</li>
+<li><b>Complete examples of use.</b> 17 of 266 terms have a real CGIAR example sentence. The tagging results can supply the rest.</li>
 <li><b>Move the hosting</b> to wherever the MELIAF build-shop decides, once that is known. With the permanent namespace in place nothing that cites a term breaks.</li>
 </ol>
 
@@ -78,8 +78,8 @@
 <p>Replace the JSON file in <code>source/</code>, adjust the list of fields at the top of <code>build_fair.R</code>, and run it. The matching, the pages, the checks and the publishing steps stay the same. This is the method the MELIAF build-shop can reuse for the next domain vocabulary.</p></main>
 <footer><div class="wrap cols">
 <div><h3>Vocabulary</h3><a href="browse.html">Browse</a><a href="downloads.html">Downloads</a><a href="releases.html">Releases</a></div>
-<div><h3>Take part</h3><a href="contribute.html">Propose a term</a><a href="https://github.com/Mlolita26/cgiar-climate-taxonomy/blob/main/GOVERNANCE.md">Governance</a><a href="https://github.com/Mlolita26/cgiar-climate-taxonomy/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></div>
+<div><h3>Take part</h3><a href="contribute.html">Propose a term</a><a href="https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy/blob/main/GOVERNANCE.md">Governance</a><a href="https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></div>
 <div><h3>About</h3><a href="about.html">About the taxonomy</a><a href="about.html#cite">How to cite</a><a href="method.html">Method</a></div>
-<div><h3>Repository</h3><a href="https://github.com/Mlolita26/cgiar-climate-taxonomy">GitHub</a><a href="https://github.com/Mlolita26/cgiar-climate-taxonomy/issues">Issues</a><a href="https://github.com/Mlolita26/cgiar-climate-taxonomy/blob/main/LICENSE.md">Licence</a></div>
-</div><div class="wrap foot"><img src="img/cgiar-logo-white.svg" alt="CGIAR" width="96" height="35"><p class="small">CGIAR Climate Adaptation and Mitigation Taxonomy · version 6.0.0-draft</p></div></footer>
-</body></html>
+<div><h3>Repository</h3><a href="https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy">GitHub</a><a href="https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy/issues">Issues</a><a href="https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy/blob/main/LICENSE.md">Licence</a></div>
+</div><div class="wrap foot"><img src="img/cgiar-logo-white.svg" alt="CGIAR" width="96" height="35"><p class="small">CGIAR Climate Adaptation and Mitigation Taxonomy · version 6.1.0-draft</p></div></footer>
+</body></html>

@@ -11,7 +11,7 @@ Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 Use a GitHub issue rather than a pull request. An issue lets the proposal be discussed and decided
 before anything is edited, and it keeps the reason for every decision in one place.
 
-Choose the form that fits ([new issue](https://github.com/Mlolita26/cgiar-climate-taxonomy/issues/new/choose)):
+Choose the form that fits ([new issue](https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy/issues/new/choose)):
 
 | Form | Use it for |
 | --- | --- |
@@ -21,7 +21,7 @@ Choose the form that fits ([new issue](https://github.com/Mlolita26/cgiar-climat
 | Retire a term | A term that should leave the vocabulary, or merge into another |
 | Report an error | A mistake in the data, a web page or a download |
 
-Each term page on the [web site](https://mlolita26.github.io/cgiar-climate-taxonomy/) has a
+Each term page on the [web site](https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/) has a
 "Propose a change" button that opens the change form with the term filled in.
 
 A good proposal has one concept, a definition with its source (IPCC, AGROVOC, FAO, WMO, UNFCCC or

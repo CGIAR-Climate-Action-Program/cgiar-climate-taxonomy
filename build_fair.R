@@ -6,17 +6,18 @@
 library(dplyr); library(purrr); library(tidyr); library(stringr); library(readr); library(jsonlite); library(glue)
 
 # 0. Settings: the only block that changes after the build-shop ------------------------------
-BASE_IRI  <- "https://mlolita26.github.io/cgiar-climate-taxonomy/"   # provisional: where the pages are served today
+BASE_IRI  <- "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/"   # provisional: where the pages are served today
 FUTURE_IRI <- "https://w3id.org/cgiar/climate-taxonomy/"              # planned permanent namespace (to register after the build-shop)
-VERSION   <- "6.0.0-draft"
+VERSION   <- "6.1.0-draft"
 STATUS    <- "draft"
 LICENCE   <- "https://creativecommons.org/licenses/by/4.0/"          # proposed, pending confirmation
 CUSTODIAN <- "CGIAR MELIAF Climate Adaptation Activator (Andreea Nowak, Lolita Muller), Alliance of Bioversity International and CIAT"
 TITLE     <- "CGIAR Climate Adaptation and Mitigation Taxonomy"
 DOI       <- ""                                                        # none for v6 yet (the Zenodo Sandbox test DOI 10.5072/zenodo.607948 belonged to the v5 draft release)
-PUBLISHED <- "2026-11-09"                                              # first publication of this version
-REPO      <- "https://github.com/Mlolita26/cgiar-climate-taxonomy"
-UPDATED   <- "2026-11-20"                                              # last change to the vocabulary itself; change by hand (site-only changes do not count)
+PUBLISHED <- "2026-12-10"                                              # first publication of this version
+REPO      <- "https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy"
+PUBLISH_ROLE <- "Stand-alone"                                         # only these terms are published: the terms specific to climate, which count on their own
+UPDATED   <- "2026-12-10"                                              # last change to the vocabulary itself; change by hand (site-only changes do not count)
 # review status of each term, from the column "Final verdict" of the v6 master (rules in Climate Master v6.docx)
 REVIEW    <- c("awaiting external validation" = "Selected for validation by the climate community under the version 6 rules: every stand-alone term, and the context-dependent terms whose meaning the climate community sets (for example Rainfall) or that name a broad category of systems (for example Crop system).",
                "awaiting internal review"     = "Not part of the external validation. Reviewed internally, by mapping the term to CGIAR domains.",
@@ -56,8 +57,13 @@ concepts <- tibble(
   mutate(prov_class = coalesce(prov_class, "Domain expert"),
          review = case_when(review == "Yes" ~ names(REVIEW)[1], review == "No" ~ names(REVIEW)[2], TRUE ~ names(REVIEW)[3]))
 
+all_concepts <- concepts                                   # the whole taxonomy, as in the master
+published_parent <- function(p) { while (!is.na(p) && !(all_concepts$role[match(p, all_concepts$id)] %in% PUBLISH_ROLE)) p <- all_concepts$parent_id[match(p, all_concepts$id)]; p }
+concepts <- all_concepts |> filter(role %in% PUBLISH_ROLE) |> mutate(parent_id = map_chr(parent_id, published_parent))
+n_moved_up <- sum(!is.na(all_concepts$parent_id[match(concepts$id, all_concepts$id)]) & (is.na(concepts$parent_id) | concepts$parent_id != all_concepts$parent_id[match(concepts$id, all_concepts$id)]))
+
 relations <- map_dfr(raw$concepts, \(c) map_dfr(c$relations, \(r) tibble(id = c$id, type = r$type, target = r$target))) |>
-  filter(target %in% concepts$id) |>
+  filter(id %in% concepts$id, target %in% concepts$id) |>
   mutate(prop = str_replace_all(type, "-(\\w)", \(m) toupper(str_sub(m, 2))))       # applies-to -> appliesTo
 
 children <- concepts |> filter(!is.na(parent_id)) |> summarise(kids = list(id), .by = parent_id)
@@ -72,9 +78,9 @@ retired  <- bind_rows(retired, reused_ret(retired) |> mutate(retired_in = "6")) 
          successor = str_extract(successor, "[A-Z]{2,4}_[0-9]+"),                     # "INT_306 Insurance" -> INT_306; "dropped" -> NA
          successor = if_else(successor %in% concepts$id, successor, NA_character_))
 facets   <- read_csv("source/master_v5_controlled_values.csv", show_col_types = FALSE) |>
-  filter(Column == "Facet") |> transmute(facet = Value, facet_def = Definition,
+  filter(Column == "Facet", Value %in% concepts$facet) |> transmute(facet = Value, facet_def = Definition,
                                          slug = str_to_lower(facet) |> str_replace_all("[^a-z0-9]+", "-"))
-cat(glue("Read {nrow(concepts)} concepts, {nrow(relations)} relations, {nrow(retired)} retired ids, {nrow(facets)} facets\n"))
+cat(glue("Read {nrow(all_concepts)} concepts, publish {nrow(concepts)} ({PUBLISH_ROLE}); {nrow(relations)} relations, {nrow(retired)} retired ids, {nrow(facets)} facets\n"))
 
 # 2. Turtle -----------------------------------------------------------------------------------
 esc <- function(x) x |> str_replace_all(fixed("\\"), "\\\\") |> str_replace_all(fixed('"'), '\\"') |> str_squish()
@@ -103,8 +109,8 @@ scheme_ttl <- glue('
     dcterms:rights {lit("Licence proposed (CC BY 4.0), pending confirmation by the custodian.")} ;
     owl:versionInfo "{VERSION}" ;
     skos:note {lit(glue("Status: {STATUS}. Published for the MELIAF build-shop (Rabat, October 2026) so the container can be seen working. Identifiers use the GitHub Pages address for now; the planned permanent form is {FUTURE_IRI}<ID>, which will replace it without changing term ids."))} ;
-    skos:historyNote {lit(glue("Version 6 built from master_v6.csv (revision of 16 October 2026) by build_taxonomy_v6.R; {nrow(concepts)} concepts. Version 6 replaced the per-axis adaptation and mitigation tags with three fields: climate area, tagging role and context rule. Version 5 (739 concepts, published 23 September 2026) is the previous release."))} ;
-    rdfs:seeAlso <https://github.com/Mlolita26/cgiar-climate-taxonomy> .
+    skos:historyNote {lit(glue("This release publishes the {nrow(concepts)} stand-alone terms of version 6 of the taxonomy (master_v6.csv, revision of 16 October 2026, {nrow(all_concepts)} terms): the terms that are specific to climate and count on their own. The context-dependent terms are not published. Release 6.0.0-draft (9 November 2026) published all terms of version 6; release 5.0.0-draft (23 September 2026) published version 5."))} ;
+    rdfs:seeAlso <{REPO}> .
 ')
 
 concept_ttl <- function(id, term, synonyms, facet, parent_id, definition, source, urls, stage, area, role, rule, is_hazard, example, prov_class, provenance, review, ...) {
@@ -232,28 +238,14 @@ concepts |>
                                  parent_id = successor, definition = paste0("Retired in version ", retired_in, ": ", reason), version = VERSION)) |>
   write_csv("dist/climate-taxonomy.csv", na = "")
 
-tc <- read_csv("source/v5_to_v6_TERM_CHANGES.csv", show_col_types = FALSE) |> mutate(ID = recode(ID), change = if_else(ID %in% fix$published_id, "ADDED", change)) |>
-  distinct(change, ID, .keep_all = TRUE)                                     # a corrected ID is a new concept: one ADDED line
-sc <- read_csv("source/v5_to_v6_SYNONYM_CHANGES.csv", show_col_types = FALSE)
-listed <- function(kind) tc |> filter(change %in% kind) |> distinct(ID, term, facet) |> transmute(line = glue("- `{ID}` {term} ({facet})")) |> pull(line)
+# the entry of this release is written here; the entries of the earlier releases are kept as they stand in CHANGELOG.md
 old_log <- read_lines("CHANGELOG.md")
-old_log <- old_log[seq(match(TRUE, str_starts(old_log, "## 5.0.0-draft")), length(old_log))]   # keep the version 5 entry below
+old_log <- old_log[seq(match(TRUE, str_starts(old_log, "## 6.0.0-draft")), length(old_log))]
 write_lines(c(
-  glue("# Changelog\n\n## {VERSION} (published {PUBLISHED}, updated {UPDATED})\n"),
-  glue("Content is version 6 of the taxonomy (master_v6.csv, revision of 16 October 2026). Draft status.\n"),
-  glue("Update of 2026-11-20: every concept now carries a review status (`meliaf:reviewStatus`), taken from the column Final verdict of the version 6 master: {paste0(names(REVIEW), ' (', map_int(names(REVIEW), \\(r) sum(concepts$review == r)), ')', collapse = ', ')}. No term is validated yet. The web site was redesigned, with a search box on every page, a term browser and pages for downloads, releases, contributing and about. No concept, identifier or definition changed.\n"),
-  "Version 6 replaced the per-axis columns (climate scope, adaptation tag and condition, mitigation tag and condition) with three: climate area, tagging role (stand-alone or context-dependent) and context rule. The vocabulary publishes these as `meliaf:climateArea`, `meliaf:taggingRole` and `meliaf:contextRule`.\n",
-  "## Version 6 compared with version 5\n",
-  glue("{nrow(concepts)} concepts (version 5 had 739). Changes recorded at term level (a concept can appear under several):\n"),
-  tc |> count(change) |> transmute(line = glue("- {change}: {n}")) |> pull(line),
-  glue("\nSynonyms: {sum(sc$change == 'ADDED')} added, {sum(sc$change == 'REMOVED')} removed, {sum(sc$change == 'MOVED')} moved to another concept.\n"),
-  "### Added concepts\n", listed(c("ADDED", "ADDED (ID REUSED)")),
-  "\n### Concepts moved to a new identifier (old identifier kept, marked deprecated, pointing to the new one)\n", listed("MOVED (NEW ID)"),
-  "\n### Retired concepts\n", listed("RETIRED"),
-  "\n### Renamed concepts\n", listed("RENAMED"),
-  "\n### Identifier correction\n",
-  pmap_chr(select(fix, id_in_master, published_id, term, reason), \(id_in_master, published_id, term, reason) glue("- {term}: published as `{published_id}`, not `{id_in_master}` ({reason}).")),
-  "\nFull detail: `source/v5_to_v6_TERM_CHANGES.csv` and `source/v5_to_v6_SYNONYM_CHANGES.csv`.\n",
+  glue("# Changelog\n\n## {VERSION} (published {PUBLISHED})\n"),
+  glue("The published vocabulary now holds only the terms that are specific to climate: the {nrow(concepts)} stand-alone terms of version 6 of the taxonomy, which count on their own. The {nrow(all_concepts) - nrow(concepts)} context-dependent terms of version 6 are no longer published: they have no page and are not in the files. Their identifiers are kept and will not be reused.\n"),
+  glue("{n_moved_up} stand-alone terms had a context-dependent broader term. Each now sits under its nearest stand-alone broader term, or at the top of its facet. No identifier, label or definition changed.\n"),
+  glue("The repository moved to {REPO} and the web address of the vocabulary changed with it: {BASE_IRI}\n"),
   old_log
 ), "CHANGELOG.md")
 cat("Wrote dist/climate-taxonomy.csv and CHANGELOG.md\n")
@@ -297,6 +289,7 @@ term_band <- function(id, title, facet, tag = "") {
   band_html(paste0(h(title), tag), crumbs = glue('<div class="crumbs">{crumbs}</div>'))
 }
 address_row <- function(id) mrow("Address", glue('<a href="{term_iri(id)}">{term_iri(id)}</a><button class="copy" data-copy="{term_iri(id)}">Copy</button><div class="src">Planned permanent address: {future_iri(id)}</div>'))
+unlink("docs/terms", recursive = TRUE)                       # pages of terms that are no longer published must not stay
 dir.create("docs/terms", showWarnings = FALSE, recursive = TRUE)
 pwalk(concepts, function(id, term, synonyms, facet, parent_id, definition, source, urls, stage, area, role, rule, is_hazard, example, prov_class, provenance, review, ...) {
   rels <- relations |> filter(id == !!id)
@@ -375,7 +368,7 @@ download_rows <- paste0('<tr><td><a href="dist/', downloads$file, '">', download
                         '</td><td class="num">', round(file.size(file.path("dist", downloads$file)) / 1024), " KB</td></tr>", collapse = "")
 csv_cols <- tribble(~col, ~meaning,
   "id", "Identifier, for example CRK_102. Never reused.", "iri", "Web address of the term.", "term", "Preferred label.",
-  "synonyms", "Other words for the same concept, separated by semicolons.", "facet", "One of the eleven facets.", "level", "Depth in the hierarchy (1 = top concept).",
+  "synonyms", "Other words for the same concept, separated by semicolons.", "facet", "The facet the term belongs to.", "level", "Depth in the hierarchy (1 = top concept).",
   "parent_id", "Broader concept. For a retired identifier: its successor, if any.", "definition", "Definition. For a retired identifier: when and why it was retired.",
   "definition_source", "Authority the definition comes from.", "pathway_stage", "Position in the results chain.",
   "climate_area", "Adaptation, Mitigation, or Adaptation + Mitigation.", "tagging_role", "Stand-alone (counts on its own) or Context-dependent.",
@@ -396,7 +389,9 @@ form_dots <- paste0('<a class="dot" href="', REPO, "/issues/new?template=", form
 
 # releases: one short entry per version; the full list of changes is in CHANGELOG.md and in each GitHub release
 releases <- tribble(~version, ~tag, ~when, ~what,
-  VERSION, paste0("v", VERSION), glue("Published {PUBLISHED}, updated {UPDATED}"),
+  VERSION, paste0("v", VERSION), glue("Published {PUBLISHED}"),
+  glue("Only the terms that are specific to climate are published: the {nrow(concepts)} stand-alone terms of version 6 of the taxonomy. The context-dependent terms are no longer published."),
+  "6.0.0-draft", "v6.0.0-draft", "Published 2026-11-09, updated 2026-11-20",
   "Content of the taxonomy version 6. Each term has a climate area, a tagging role, a context rule and a review status.",
   "5.0.0-draft", "v5.0.0-draft", "Published 2026-09-23",
   "First publication of the taxonomy as a FAIR vocabulary, with the content of version 5.")

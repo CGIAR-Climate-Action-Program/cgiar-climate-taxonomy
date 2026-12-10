@@ -6,8 +6,8 @@ needed. Refusals are the more common case in practice and exercise every step of
 
 ## The steps, as they happened
 
-1. **Proposal.** A term request was opened with the repository's issue template:
-   https://github.com/Mlolita26/cgiar-climate-taxonomy/issues/1
+1. **Proposal.** A term request was opened with the repository's issue template (issue 1 of the
+   repository the vocabulary was first published in).
    Proposed: *Climate-resilient agriculture*, a new Intervention under Climate-smart agriculture,
    with a definition, a source, two synonyms and an example of use.
 2. **Screening.** The custodian answered the five questions from GOVERNANCE.md in a comment on
