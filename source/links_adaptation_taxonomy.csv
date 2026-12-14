@@ -1,0 +1,194 @@
+cgiar_id,adaptation_id,adaptation_term,match
+CDI_10,AI_RAT_0003,climate,same concept
+CDI_13,AI_RAT_0021,temperature,same concept
+CDI_15,AI_RES_0149,soil moisture,same concept
+CDI_18,AI_RAT_0017,precipitation,close concept
+CDI_18,AI_RAT_0018,rainfall,same concept
+CRK_01,AI_RAT_0009,climate risk,same concept
+CRK_09,AI_RAT_0010,climate shock,same concept
+CRK_100,AI_RAT_0008,climate hazard,same concept
+CRK_102,AI_RAT_0014,drought,same concept
+CRK_103,AI_RAT_0114,meteorological drought,same concept
+CRK_104,AI_RAT_0116,agricultural drought,same concept
+CRK_105,AI_RAT_0115,hydrological drought,same concept
+CRK_107,AI_RAT_0123,extreme heat,close concept
+CRK_107,AI_RAT_0124,heatwave,same concept
+CRK_111,AI_RAT_0094,wildfire,same concept
+CRK_113,AI_RAT_0020,storm,same concept
+CRK_113,AI_RAT_0091,windstorm,close concept
+CRK_115,AI_RAT_0134,hailstorm,same concept
+CRK_116,AI_RAT_0101,erratic precipitation,close concept
+CRK_122,AI_RAT_0015,flood,same concept
+CRK_123,AI_RAT_0107,river flood,same concept
+CRK_125,AI_RAT_0108,coastal flood,same concept
+CRK_125,AI_RAT_0109,coastal inundation,close concept
+CRK_126,AI_RAT_0106,flash flood,same concept
+CRK_127,AI_RAT_0019,sea level rise,same concept
+CRK_129,AI_RAT_0030,salinity intrusion,same concept
+CRK_129,AI_RAT_0110,saltwater intrusion,same concept
+CRK_132,AI_RAT_0122,extreme sea-surface temperature (marine heatwave),same concept
+CRK_134,AI_RAT_0096,ocean acidification,same concept
+CRK_145,AI_RES_0146,soil erosion,same concept
+CRK_150,AI_RAT_0027,land degradation,same concept
+CRK_162,AI_RAT_0128,extreme temperature,same concept
+CRK_169,AI_RAT_0035,water scarcity,same concept
+CRK_170,AI_STR_0128,climate induced migration,same concept
+INT_002,AI_STR_0277,genetic improvement,close concept
+INT_025,AI_STR_0400,crop rotation,same concept
+INT_026,AI_STR_0399,crop diversification,same concept
+INT_028,AI_STR_0404,intercropping,same concept
+INT_029,AI_STR_0428,integrated pest management,same concept
+INT_030,AI_STR_0418,nutrient management,same concept
+INT_032,AI_STR_0421,compost,close concept
+INT_037,AI_STR_0459,mulch,same concept
+INT_038,AI_STR_0467,water management,same concept
+INT_039,AI_STR_0475,irrigation,same concept
+INT_045,AI_STR_0477,water harvesting,same concept
+INT_048,AI_STR_0384,livestock management,same concept
+INT_052,AI_STR_0393,pasture management,same concept
+INT_054,AI_STR_0356,animal health management,same concept
+INT_056,AI_STR_0389,manure management,same concept
+INT_059,AI_STR_0497,landscape management,same concept
+INT_060,AI_SEC_0033,agroforestry,close concept
+INT_060,AI_STR_0328,agroforestry,same concept
+INT_061,AI_STR_0349,boundary planting,same concept
+INT_063,AI_STR_0352,multistrata agroforestry,same concept
+INT_066,AI_STR_0006,ecological restoration,same concept
+INT_091,AI_STR_0168,climate services,same concept
+INT_095,AI_EVD_0029,remote sensing,close concept
+INT_095,AI_STR_0305,remote sensing,close concept
+INT_149,AI_STR_0144,capacity building,same concept
+INT_150,AI_STR_0165,training,same concept
+INT_182,AI_EVD_0027,meta-analysis,close concept
+INT_212,AI_STR_0440,soil management,same concept
+INT_216,AI_STR_0493,crop management,same concept
+INT_227,AI_STR_0375,fish management,close concept
+INT_236,AI_STR_0286,precision agriculture,same concept
+INT_244,AI_STR_0007,afforestation,same concept
+INT_245,AI_STR_0014,reforestation,same concept
+INT_248,AI_STR_0317,renewable energy,same concept
+INT_251,AI_STR_0318,bioenergy,same concept
+INT_263,AI_RES_0045,"monitoring, reporting & verification",same concept
+INT_265,AI_STR_0409,biogas,same concept
+INT_267,AI_STR_0425,biological control,same concept
+INT_288,AI_RAT_0060,water conservation,close concept
+INT_306,AI_STR_0068,insurance,same concept
+INT_323,AI_STR_0441,biochar,same concept
+INT_333,AI_STR_0410,biofertilizer,same concept
+INT_334,AI_STR_0427,biopesticides,close concept
+INT_339,AI_SEC_0026,transhumance,close concept
+OTC_004,AI_RAT_0085,yield,same concept
+OTC_004,AI_RES_0098,yield,same concept
+OTC_005,AI_RAT_0071,income,same concept
+OTC_005,AI_RES_0186,income,same concept
+OTC_006,AI_RAT_0041,food insecurity,close concept
+OTC_006,AI_RAT_0081,food security,same concept
+OTC_006,AI_RES_0059,food & nutrition security,close concept
+OTC_006,AI_RES_0110,food security,same concept
+OTC_009,AI_RAT_0100,ecosystem services,close concept
+OTC_009,AI_RES_0132,ecosystem services,close concept
+OTC_010,AI_RES_0157,water availability,same concept
+OTC_011,AI_RES_0125,agrobiodiversity,same concept
+OTC_012,AI_RES_0199,livelihood diversity,same concept
+OTC_025,AI_RAT_0047,dietary change,same concept
+OTC_025,AI_STR_0123,dietary change,close concept
+OTC_033,AI_RES_0194,empowerment,close concept
+OTC_050,AI_RES_0219,resilience,same concept
+OTC_051,AI_RES_0216,coping capacity,close concept
+OTC_052,AI_RES_0215,adaptive capacity,same concept
+OTC_096,AI_RAT_0073,welfare,close concept
+OTC_096,AI_RES_0190,wellbeing,same concept
+OTC_100,AI_RES_0026,institutional capacity,same concept
+OTC_102,AI_RAT_0084,productivity,same concept
+OTC_106,AI_OTH_0020,carbon sequestered,same concept
+OTC_106,AI_RES_0141,carbon sequestration,same concept
+OTC_111,AI_RES_0095,energy use efficiency,close concept
+OTC_112,AI_RES_0096,nitrogen use efficiency,same concept
+OTC_113,AI_RES_0097,water use efficiency,same concept
+OTC_115,AI_RES_0001,equity,same concept
+OTC_119,AI_RES_0218,maladaptation,same concept
+OTC_122,AI_RES_0183,water productivity,same concept
+OTC_129,AI_RAT_0080,social inclusion,same concept
+OTC_129,AI_RES_0208,social inclusion,same concept
+OTC_131,AI_RES_0068,agronomic performance,same concept
+OTC_133,AI_RAT_0074,employment,same concept
+OTC_133,AI_RES_0185,employment,same concept
+OTC_134,AI_RES_0166,rate of return,same concept
+OTC_136,AI_RES_0167,return on investment,same concept
+OTC_137,AI_RES_0114,food access,same concept
+OTC_138,AI_RES_0073,feed production,close concept
+OTC_139,AI_RAT_0079,gender equality,close concept
+OTC_139,AI_RAT_0144,gender equity,same concept
+OUT_016,AI_STR_0175,early warning systems,same concept
+OUT_027,AI_PRJ_0022,policy brief/technical note,close concept
+OUT_043,AI_STR_0080,national adaptation plans,same concept
+OUT_049,AI_PRJ_0011,results framework,close concept
+OUT_068,AI_STR_0201,market information,same concept
+OUT_089,AI_STR_0170,climate forecast,same concept
+OUT_093,AI_STR_0078,local adaptation plans,same concept
+OUT_097,AI_STR_0197,weather forecast,same concept
+OUT_098,AI_STR_0171,seasonal forecasts,same concept
+OUT_102,AI_STR_0498,farmer field school,same concept
+OUT_120,AI_STR_0280,improved varieties,same concept
+OUT_129,AI_STR_0162,research networks,same concept
+OUT_131,AI_FUN_0004,loan,same concept
+OUT_131,AI_STR_0041,credit line,close concept
+OUT_131,AI_STR_0044,loan,same concept
+STK_001,AI_BEN_0017,producer,same concept
+STK_002,AI_BEN_0019,smallholder farmer,same concept
+STK_004,AI_BEN_0020,subsistence farmer,same concept
+STK_006,AI_BEN_0044,community (fishing),close concept
+STK_010,AI_BEN_0051,women,same concept
+STK_011,AI_BEN_0024,youth,same concept
+STK_014,AI_BEN_0006,elderly,same concept
+STK_017,AI_ACT_0009,government agency,close concept
+STK_021,AI_STR_0149,extension services,close concept
+STK_038,AI_BEN_0001,agribusiness,same concept
+STK_040,AI_ACT_0039,civil society (local),close concept
+STK_041,AI_ACT_0013,non-governmental organization,same concept
+STK_042,AI_BEN_0008,farmer association,close concept
+STK_043,AI_BEN_0054,water user association,same concept
+STK_044,AI_BEN_0005,cooperative,same concept
+STK_054,AI_ACT_0011,international finance institution,same concept
+STK_063,AI_BEN_0018,producer organization,same concept
+STK_065,AI_BEN_0011,indigenous peoples,same concept
+STK_068,AI_BEN_0004,community,same concept
+STK_074,AI_ACT_0018,research institution,same concept
+SYS_002,AI_SEC_0008,cereal,same concept
+SYS_003,AI_SEC_0068,maize,same concept
+SYS_004,AI_SEC_0078,wheat,same concept
+SYS_005,AI_SEC_0073,rice,same concept
+SYS_006,AI_SEC_0075,sorghum,same concept
+SYS_008,AI_SEC_0062,barley,same concept
+SYS_012,AI_SEC_0013,vegetable,same concept
+SYS_013,AI_SEC_0014,fruit,same concept
+SYS_019,AI_SEC_0018,cattle,same concept
+SYS_023,AI_SEC_0022,poultry,same concept
+SYS_023,AI_SEC_0375,chicken,close concept
+SYS_024,AI_SEC_0021,pig,same concept
+SYS_025,AI_SEC_0371,camel,close concept
+SYS_029,AI_SEC_0388,fish,close concept
+SYS_032,AI_SEC_0038,aquaculture,same concept
+SYS_053,AI_STR_0093,protected areas,same concept
+SYS_054,AI_STR_0004,ecological corridors,same concept
+SYS_055,AI_SEC_0003,food system,same concept
+SYS_078,AI_SEC_0244,legume,same concept
+SYS_079,AI_SEC_0010,tubers,same concept
+SYS_085,AI_RES_0115,food consumption,close concept
+SYS_092,AI_SEC_0319,potato,same concept
+SYS_094,AI_SEC_0320,sweet potato,same concept
+SYS_095,AI_SEC_0251,common bean,close concept
+SYS_096,AI_SEC_0252,cowpea,same concept
+SYS_097,AI_SEC_0268,soybean,same concept
+SYS_098,AI_SEC_0255,groundnut,same concept
+SYS_099,AI_SEC_0295,sunflower,same concept
+SYS_101,AI_SEC_0227,olive,same concept
+SYS_104,AI_SEC_0024,sheep,same concept
+SYS_105,AI_SEC_0019,goat,same concept
+SYS_111,AI_SEC_0390,beekeeping,same concept
+SYS_112,AI_SEC_0029,rangeland,same concept
+SYS_114,AI_STR_0379,insect farming,close concept
+SYS_116,AI_SEC_0032,silvopastoral,same concept
+SYS_116,AI_STR_0383,silvopasture,same concept
+TRT_05,AI_RES_0100,pest resistance,close concept
+TRT_06,AI_RES_0101,disease resistance,close concept

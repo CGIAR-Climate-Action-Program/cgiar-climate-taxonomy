@@ -17,6 +17,7 @@ DOI       <- ""                                                        # none fo
 PUBLISHED <- "2026-12-10"                                              # first publication of this version
 REPO      <- "https://github.com/CGIAR-Climate-Action-Program/cgiar-climate-taxonomy"
 PUBLISH_ROLE <- "Stand-alone"                                         # only these terms are published: the terms specific to climate, which count on their own
+ADAPTATION_TERMS <- "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/terms/"   # pages of the Adaptation Taxonomy (Adaptation Insights)
 UPDATED   <- "2026-12-10"                                              # last change to the vocabulary itself; change by hand (site-only changes do not count)
 # review status of each term, from the column "Final verdict" of the v6 master (rules in Climate Master v6.docx)
 REVIEW    <- c("awaiting external validation" = "Selected for validation by the climate community under the version 6 rules: every stand-alone term, and the context-dependent terms whose meaning the climate community sets (for example Rainfall) or that name a broad category of systems (for example Crop system).",
@@ -288,6 +289,9 @@ site_data <- list(
 write_json(site_data, "docs/data/terms.json", auto_unbox = TRUE, null = "null")
 
 # 5b. One page per term: the band shows the path from the facet down, the body a table of the term's details
+# terms of the Adaptation Taxonomy that are the same concept or a close one (file written by the build of that taxonomy)
+links_ai <- if (file.exists("source/links_adaptation_taxonomy.csv")) read_csv("source/links_adaptation_taxonomy.csv", col_types = cols(.default = "c")) |> mutate(cgiar_id = recode(cgiar_id)) else
+  tibble(cgiar_id = character(), adaptation_id = character(), adaptation_term = character(), match = character())
 term_band <- function(id, title, facet, tag = "") {
   anc <- character(); p <- concepts$parent_id[concepts$id == id]
   while (length(p) && !is.na(p)) { anc <- c(p, anc); p <- concepts$parent_id[concepts$id == p] }
@@ -301,6 +305,8 @@ dir.create("docs/terms", showWarnings = FALSE, recursive = TRUE)
 pwalk(concepts, function(id, term, synonyms, facet, parent_id, definition, source, urls, stage, area, role, rule, is_hazard, example, prov_class, provenance, review, ...) {
   rels <- relations |> filter(id == !!id)
   kids <- by_label(children$kids[match(id, children$parent_id)][[1]])
+  lk <- links_ai |> filter(cgiar_id == !!id)
+  lk_cell <- paste0('<a href="', ADAPTATION_TERMS, lk$adaptation_id, '.html">', h(lk$adaptation_term), "</a> <code>", lk$adaptation_id, '</code> <span class="src">', lk$match, "</span>", collapse = "<br>")
   refs <- if (length(urls)) paste0(" · ", paste(glue('<a href="{urls}">reference</a>'), collapse = ", ")) else ""
   rows <- c(
     mrow("ID", glue("<code>{id}</code>")), address_row(id), mrow("Name", h(term)),
@@ -314,7 +320,8 @@ pwalk(concepts, function(id, term, synonyms, facet, parent_id, definition, sourc
     mrow("Tagging role", if (role == "Stand-alone") "Stand-alone: counts on its own." else paste0("Context-dependent: counts only when ", h(rule))),
     mrow("Review status", glue('<span class="status{if (review == names(REVIEW)[1]) " ext" else ""}">{review}</span> <span class="src">{h(REVIEW[[review]])}</span>')),
     if (nzchar(example)) mrow("Example of use", h(example)),
-    mrow("Provenance", h(prov_class))
+    mrow("Provenance", h(prov_class)),
+    if (nrow(lk)) mrow("Adaptation Taxonomy", lk_cell)
   )
   body <- glue('<div class="actions"><a class="btn primary" href="../browse.html#{id}">Show in the tree</a><a class="btn" href="{change_url(id, term)}">Propose a change</a><a class="btn" href="../downloads.html">Download the vocabulary</a></div>
 <table class="meta">{paste(rows, collapse = "\n")}</table>
