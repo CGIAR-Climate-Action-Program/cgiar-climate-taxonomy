@@ -265,6 +265,8 @@ mrow <- function(k, v) glue("<tr><th>{k}</th><td>{v}</td></tr>")
 change_url <- function(id, term) paste0(REPO, "/issues/new?template=change-term.yml&title=", URLencode(paste0("[Change] ", id, " ", term), reserved = TRUE), "&term_id=", id)
 facet_slug <- function(f) coalesce(facets$slug[match(f, facets$facet)], "")
 
+# the stylesheet and the script are linked with a stamp that changes when they change, so a browser never shows an old look
+ASSET_V <- str_sub(paste0(tools::md5sum("docs/style.css"), tools::md5sum("docs/site.js")), 1, 8)
 PAGE <- read_file("templates/page.html")                        # the shell every page shares; <<...>> are filled by glue
 NAV  <- c(browse = "Browse", downloads = "Downloads", releases = "Releases", contribute = "Contribute", about = "About")
 nav_html  <- function(pageid, depth) paste0('<a href="', depth, names(NAV), '.html"', if_else(names(NAV) == pageid, ' class="on"', ""), ">", NAV, "</a>", collapse = "")
@@ -354,9 +356,26 @@ tree <- function(ids) {
   paste0("<ul>", paste(items, collapse = ""), "</ul>")
 }
 facet_def_clean <- str_remove(facets$facet_def, "\\s*Prefix [A-Z]+_\\.?")     # the prefix note is for editors, not readers
-browse_tree <- paste(pmap_chr(list(facets$facet, facets$slug, facet_def_clean, STRIPE_COLOURS[seq_len(nrow(facets))]), \(f, s, d, col) {
-  glue('<details class="facet" id="facet-{s}" style="--c:{col}"><summary><span class="fname">{h(f)}</span><span class="fdef">{h(d)}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
-}), collapse = "")
+# The facets of the pathway come first, as steps down a line. Beside each step: the question the facet answers and,
+# for the four facets whose name does not say it, the name of that part of the pathway. The labels are display only:
+# the facet names in the vocabulary and in the files do not change. The other facets follow.
+PATHWAY <- tribble(~facet, ~q, ~part,
+  "Climate risk",   "Why",          "",
+  "Climate driver", "",             "",
+  "Intervention",   "How",          "Climate intervention",
+  "Stakeholder",    "Who",          "",
+  "Output",         "What changes", "Climate-related output",
+  "Outcome",        "",             "Climate-related outcome",
+  "Impact",         "",             "Climate-related impact") |> filter(facet %in% facets$facet)
+shown <- c(PATHWAY$facet, setdiff(facets$facet, PATHWAY$facet))          # order on the page; the colours run down it
+facet_card <- function(f) {
+  k <- match(f, facets$facet)
+  glue('<details class="facet" id="facet-{facets$slug[k]}" style="--c:{STRIPE_COLOURS[match(f, shown)]}"><summary><span class="fname">{h(f)}</span><span class="fdef">{h(facet_def_clean[k])}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
+}
+step <- function(facet, q, part) glue('<div class="step" style="--c:{STRIPE_COLOURS[match(facet, shown)]}"><div class="side"><span class="q">{q}</span><span class="part">{part}</span></div><span class="node"></span>{facet_card(facet)}</div>')
+browse_tree <- paste0(
+  '<h2 class="sec">The pathway</h2><div class="steps">', paste(pmap_chr(PATHWAY, step), collapse = ""), "</div>",
+  '<h2 class="sec">Other facets</h2>', paste(map_chr(setdiff(facets$facet, PATHWAY$facet), facet_card), collapse = ""))
 
 # downloads: the files and the columns of the CSV
 downloads <- tribble(~file, ~format, ~what,
