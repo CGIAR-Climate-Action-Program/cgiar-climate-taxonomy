@@ -267,6 +267,11 @@ facet_slug <- function(f) coalesce(facets$slug[match(f, facets$facet)], "")
 
 # the stylesheet and the script are linked with a stamp that changes when they change, so a browser never shows an old look
 ASSET_V <- str_sub(paste0(tools::md5sum("docs/style.css"), tools::md5sum("docs/site.js")), 1, 8)
+# Names the pages show for four facets and for the pathway stages of the same name, so that they say they are about
+# climate. The vocabulary files (dist/) and the identifiers keep the names of the master.
+SHOWN_AS <- c("Intervention" = "Climate intervention", "Output" = "Climate-related output",
+              "Outcome" = "Climate-related outcome", "Impact" = "Climate-related impact")
+shown_name <- function(x) coalesce(unname(SHOWN_AS[x]), x)
 PAGE <- read_file("templates/page.html")                        # the shell every page shares; <<...>> are filled by glue
 NAV  <- c(browse = "Browse", downloads = "Downloads", releases = "Releases", contribute = "Contribute", about = "About")
 nav_html  <- function(pageid, depth) paste0('<a href="', depth, names(NAV), '.html"', if_else(names(NAV) == pageid, ' class="on"', ""), ">", NAV, "</a>", collapse = "")
@@ -278,15 +283,15 @@ template <- function(file) glue(read_file(file.path("templates", file)), .open =
 dir.create("docs/data", showWarnings = FALSE, recursive = TRUE)
 site_data <- list(
   version  = VERSION,
-  concepts = pmap(list(concepts$id, concepts$term, concepts$synonyms, concepts$facet), \(id, t, s, f) compact(list(id = id, t = t, s = if (length(s)) I(s), f = f))),
-  retired  = pmap(list(retired$ID, retired$Term, retired$Facet), \(id, t, f) list(id = id, t = t, f = f)))
+  concepts = pmap(list(concepts$id, concepts$term, concepts$synonyms, concepts$facet), \(id, t, s, f) compact(list(id = id, t = t, s = if (length(s)) I(s), f = shown_name(f)))),
+  retired  = pmap(list(retired$ID, retired$Term, retired$Facet), \(id, t, f) list(id = id, t = t, f = shown_name(f))))
 write_json(site_data, "docs/data/terms.json", auto_unbox = TRUE, null = "null")
 
 # 5b. One page per term: the band shows the path from the facet down, the body a table of the term's details
 term_band <- function(id, title, facet, tag = "") {
   anc <- character(); p <- concepts$parent_id[concepts$id == id]
   while (length(p) && !is.na(p)) { anc <- c(p, anc); p <- concepts$parent_id[concepts$id == p] }
-  crumbs <- paste(c(glue('<a href="../browse.html#facet-{facet_slug(facet)}">{h(facet)}</a>'),
+  crumbs <- paste(c(glue('<a href="../browse.html#facet-{facet_slug(facet)}">{h(shown_name(facet))}</a>'),
                     if (length(anc)) glue('<a href="{anc}.html">{h(concepts$term[match(anc, concepts$id)])}</a>')), collapse = " › ")
   band_html(paste0(h(title), tag), crumbs = glue('<div class="crumbs">{crumbs}</div>'))
 }
@@ -301,7 +306,7 @@ pwalk(concepts, function(id, term, synonyms, facet, parent_id, definition, sourc
     mrow("ID", glue("<code>{id}</code>")), address_row(id), mrow("Name", h(term)),
     mrow("Definition", glue('{h(definition)}<div class="src">Source: {h(source)}{refs}</div>')),
     mrow("Synonyms", if (length(synonyms)) h(paste(synonyms, collapse = ", ")) else "none"),
-    mrow("Facet", glue('<a href="../browse.html#facet-{facet_slug(facet)}">{h(facet)}</a>')), mrow("Pathway stage", h(stage)),
+    mrow("Facet", glue('<a href="../browse.html#facet-{facet_slug(facet)}">{h(shown_name(facet))}</a>')), mrow("Pathway stage", h(shown_name(stage))),
     mrow("Broader", if (is.na(parent_id)) "Top concept of the facet" else link(parent_id)),
     mrow("Narrower", link(kids)),
     if (nrow(rels)) mrow("Relations", paste0("<span class=k>", rels$type, "</span>", map_chr(rels$target, link), collapse = "<br>")),
@@ -320,7 +325,7 @@ pwalk(retired, function(ID, Term, Facet, successor, reason, retired_in) {
   rows <- c(mrow("ID", glue("<code>{ID}</code>")), address_row(ID), mrow("Name", h(Term)),
             mrow("Status", glue('<span class="status retired">retired</span> in version {retired_in}. The identifier is kept so that older reporting stays readable, and will never be reused.')),
             mrow("Replaced by", if (is.na(successor)) "No successor (concept dropped)" else link(successor)),
-            mrow("Reason", h(reason)), mrow("Facet", h(Facet)))
+            mrow("Reason", h(reason)), mrow("Facet", h(shown_name(Facet))))
   body <- glue('<table class="meta">{paste(rows, collapse = "\n")}</table>')
   write_file(page(paste(Term, "(retired)"), body, "../", "browse", term_band(ID, Term, Facet, ' <span class="tag">retired</span>')), glue("docs/terms/{ID}.html"))
 })
@@ -356,23 +361,22 @@ tree <- function(ids) {
   paste0("<ul>", paste(items, collapse = ""), "</ul>")
 }
 facet_def_clean <- str_remove(facets$facet_def, "\\s*Prefix [A-Z]+_\\.?")     # the prefix note is for editors, not readers
-# The facets of the pathway come first, as steps down a line. Beside each step: the question the facet answers and,
-# for the four facets whose name does not say it, the name of that part of the pathway. The labels are display only:
-# the facet names in the vocabulary and in the files do not change. The other facets follow.
-PATHWAY <- tribble(~facet, ~q, ~part,
-  "Climate risk",   "Why",          "",
-  "Climate driver", "",             "",
-  "Intervention",   "How",          "Climate intervention",
-  "Stakeholder",    "Who",          "",
-  "Output",         "What changes", "Climate-related output",
-  "Outcome",        "",             "Climate-related outcome",
-  "Impact",         "",             "Climate-related impact") |> filter(facet %in% facets$facet)
+# The facets of the pathway come first, as steps down a line. Beside each step: the question the facet answers.
+# The other facets follow.
+PATHWAY <- tribble(~facet, ~q,
+  "Climate risk",   "Why",
+  "Climate driver", "",
+  "Intervention",   "How",
+  "Stakeholder",    "Who",
+  "Output",         "What changes",
+  "Outcome",        "",
+  "Impact",         "") |> filter(facet %in% facets$facet)
 shown <- c(PATHWAY$facet, setdiff(facets$facet, PATHWAY$facet))          # order on the page; the colours run down it
 facet_card <- function(f) {
   k <- match(f, facets$facet)
-  glue('<details class="facet" id="facet-{facets$slug[k]}" style="--c:{STRIPE_COLOURS[match(f, shown)]}"><summary><span class="fname">{h(f)}</span><span class="fdef">{h(facet_def_clean[k])}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
+  glue('<details class="facet" id="facet-{facets$slug[k]}" style="--c:{STRIPE_COLOURS[match(f, shown)]}"><summary><span class="fname">{h(shown_name(f))}</span><span class="fdef">{h(facet_def_clean[k])}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
 }
-step <- function(facet, q, part) glue('<div class="step" style="--c:{STRIPE_COLOURS[match(facet, shown)]}"><div class="side"><span class="q">{q}</span><span class="part">{part}</span></div><span class="node"></span>{facet_card(facet)}</div>')
+step <- function(facet, q) glue('<div class="step" style="--c:{STRIPE_COLOURS[match(facet, shown)]}"><div class="side"><span class="q">{q}</span></div><span class="node"></span>{facet_card(facet)}</div>')
 browse_tree <- paste0(
   '<h2 class="sec">The pathway</h2><div class="steps">', paste(pmap_chr(PATHWAY, step), collapse = ""), "</div>",
   '<h2 class="sec">Other facets</h2>', paste(map_chr(setdiff(facets$facet, PATHWAY$facet), facet_card), collapse = ""))

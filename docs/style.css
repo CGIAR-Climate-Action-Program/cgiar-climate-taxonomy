@@ -116,15 +116,14 @@ table.meta th{width:180px;text-transform:none;letter-spacing:0;font-size:14.5px;
 .retired{background:var(--bad-bg);color:var(--bad-ink)}
 
 /* browse: one list of facets; each opens to its tree; a term opens its page */
-/* the pathway: its facets are steps down a line; beside each, the question it answers and the name of that part */
+/* the pathway: its facets are steps down a line; beside each, the question it answers */
 .facets h2.sec{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600;margin:28px 0 12px}
 .facets h2.sec:first-child{margin-top:4px}
-.step{display:grid;grid-template-columns:182px 20px 1fr;column-gap:14px;align-items:start;position:relative}
-.step::before{content:"";position:absolute;left:205px;top:0;bottom:0;width:2px;background:var(--line2)}
+.step{display:grid;grid-template-columns:130px 20px 1fr;column-gap:14px;align-items:start;position:relative}
+.step::before{content:"";position:absolute;left:153px;top:0;bottom:0;width:2px;background:var(--line2)}
 .step:first-child::before{top:32px}.step:last-child::before{bottom:auto;height:32px}
-.step .side{text-align:right;padding-top:9px;line-height:1.3;min-height:1px}
-.step .q{display:block;min-height:16px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600}
-.step .part{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin-top:3px}
+.step .side{text-align:right;padding-top:23px;line-height:1.3;min-height:1px}
+.step .q{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);font-weight:600}
 .step .node{justify-self:center;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--c,#2171b5);margin-top:24px;position:relative;z-index:1;transition:background .15s}
 .step:has(details.facet[open]) .node{background:var(--c,#2171b5)}
 .step details.facet{min-width:0}
@@ -172,8 +171,8 @@ footer p.small{color:#7f8ea6;margin:0}
   table.meta th{width:110px}
   .facets .tree{padding-left:22px}
   .step{grid-template-columns:20px 1fr;column-gap:10px}.step::before{left:9px}
-  .step .side{grid-column:2;grid-row:1;text-align:left;padding:4px 0 6px}.step .q{min-height:0;display:inline;margin-right:8px}.step .part{display:inline;font-size:13.5px}
-  .step .side:has(.q:empty):has(.part:empty){display:none}
+  .step .side{grid-column:2;grid-row:1;text-align:left;padding:4px 0 6px}
+  .step .side:has(.q:empty){display:none}
   .step .node{grid-column:1;grid-row:2}.step details.facet{grid-column:2;grid-row:2}
 }
 @media (max-width:520px){.wrap{padding:0 16px}.dots{gap:24px 18px}.dots.big .dot{width:150px}.dots.big .disc{width:140px;height:140px;font-size:17px}header nav a{padding:6px 8px}.bigsearch button{padding:0 16px}}
